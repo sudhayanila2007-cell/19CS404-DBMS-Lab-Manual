@@ -38,123 +38,223 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+How many male and female doctors are there in each medical specialty?
+
+Sample table:Doctors Table
+
+
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT Specialty,Gender,COUNT(*) AS TotalDoctors
+FROM Doctors
+GROUP BY Specialty,Gender
+ORDER BY Specialty ASC,Gender ASC;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1198" height="714" alt="image" src="https://github.com/user-attachments/assets/2e7b4491-c650-41a8-963c-cca76f7bf8af" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+How many prescriptions were written by each doctor?
+
+Sample tablePrescriptions Table
+
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT DoctorID,COUNT(*) AS TotalPrescriptions
+FROM Prescriptions
+GROUP BY DoctorID;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1202" height="800" alt="image" src="https://github.com/user-attachments/assets/8ccb93a6-0c77-4aeb-8a69-329c24fae620" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+How many doctors specialize in each medical specialty?
+
+Sample table:Doctors Table
+
+
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT Specialty,COUNT(*) AS TotalDocto
+FROM Doctors
+GROUP BY Specialty;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1222" height="747" alt="image" src="https://github.com/user-attachments/assets/43488047-7dbd-419f-b411-0fcb814e8109" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find how many employees have an income greater than 50K?
+
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT COUNT(*) AS employees_count
+FROM employee
+WHERE income>50000;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1231" height="390" alt="image" src="https://github.com/user-attachments/assets/066422a7-46a3-4d78-96c2-59868b2b8f54" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to find the difference between the maximum and minimum price of fruits?
+
+Table: fruits
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+unit        TEXT
+inventory   INTEGER
+price       REAL
+ 
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT MAX(price)-MIN(price) AS price_diff
+FROM fruits;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1241" height="389" alt="image" src="https://github.com/user-attachments/assets/d3174e72-0411-413f-b7a3-f7b46be574bb" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to find  how many employees work in California?
+
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+ 
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT COUNT(*) AS employees_in_california
+FROM employee
+WHERE city='California';
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1233" height="391" alt="image" src="https://github.com/user-attachments/assets/35d58adc-b179-4c78-86e4-991aa72e2d62" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to calculate total purchase amount of all orders. Return total purchase amount.
+
+Sample table: orders
+
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+
+----------  ----------  ----------  -----------  -----------
+
+70001       150.5       2012-10-05  3005         5002
+
+70009       270.65      2012-09-10  3001         5005
+
+70002       65.26       2012-10-05  3002         5001
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT SUM(purch_amt) AS TOTAL
+FROM orders;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1226" height="363" alt="image" src="https://github.com/user-attachments/assets/0ca5a7cf-85b6-4355-b2a5-c30822b3349a" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write the SQL query that accomplishes the selection of total number of products for each category from the "products" table, and includes only those products where the minimum category ID is less than 3.
+
+Sample table: products
+
+
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT category_id,count(product_name)
+FROM products
+WHERE category_id<3
+GROUP BY category_id;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1236" height="430" alt="image" src="https://github.com/user-attachments/assets/6760f7fa-d867-46d3-a205-b23b4d079e9a" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write the SQL query that achieves the grouping of data by age, calculates the minimum income for each age group, and includes only those age groups where the minimum income is less than 1,000,000.
+
+Sample table: employee
+
+
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT age,MIN(income) AS Income
+FROM employee
+GROUP BY age
+HAVING MIN(income)<1000000;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1239" height="502" alt="image" src="https://github.com/user-attachments/assets/bcff2fb1-a6fe-47ac-a9d1-31af18905ee2" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write the SQL query that accomplishes the grouping of data by age, calculates the maximum income for each age group, and includes only those age groups where the maximum income is greater than 2,000,000.
+
+Sample table: employee
+
+
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT age,MAX(income)
+FROM employee
+GROUP BY age
+HAVING MAX(income)>2000000;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1218" height="433" alt="image" src="https://github.com/user-attachments/assets/81876190-ea83-4c06-ae58-cd4f81afc5cb" />
+
 
 
 ## RESULT
